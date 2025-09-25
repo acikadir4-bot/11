@@ -2,7 +2,8 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>Dashboard - EzyagoTrading</title>
     <meta name="description" content="EzyagoTrading Dashboard - Kripto futures trading bot kontrolü">
     
@@ -11,108 +12,96 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     
-    <!-- CSS OTOMATIK YÜKLEME SCRIPT - EN ÖNEMLİ KISI -->
-    <script>
-        // CSS'i hemen yükle - DOM yüklenmeden önce
-        (function() {
-            console.log('🔄 CSS loader starting...');
-            const link = document.createElement('link');
-            link.rel = 'stylesheet';
-            link.type = 'text/css';
-            link.href = '/static/dashboard.css?v=' + Date.now();
-            link.onload = function() {
-                console.log('✅ Dashboard CSS loaded successfully');
-                document.body.classList.add('css-loaded');
-            };
-            link.onerror = function() {
-                console.error('❌ Dashboard CSS failed to load');
-                // Fallback - try without cache busting
-                const fallbackLink = document.createElement('link');
-                fallbackLink.rel = 'stylesheet';
-                fallbackLink.type = 'text/css';
-                fallbackLink.href = '/static/dashboard.css';
-                document.head.appendChild(fallbackLink);
-            };
-            document.head.appendChild(link);
-        })();
-    </script>
-    
-    <!-- Critical CSS - Hemen çalışması için -->
     <style>
-        /* Critical CSS - Anında yükleme */
-        body { 
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-color: #0f172a;
-            color: #f8fafc;
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --secondary: #64748b;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --warning: #f59e0b;
+            --info: #0891b2;
+            
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --bg-card: #1e293b;
+            --bg-glass: rgba(30, 41, 59, 0.8);
+            
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            
+            --border-color: #334155;
+            --border-radius: 1rem;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+        
+        * {
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            color: var(--text-primary);
             line-height: 1.6;
-            overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
-        }
-        
-        .dashboard { 
+            overflow-x: hidden;
             min-height: 100vh;
-            background: #0f172a;
-        }
-        
-        .dashboard.hidden { 
-            display: none; 
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 1rem;
         }
         
         /* Loading Screen */
-        .loading-screen { 
+        .loading-screen {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: #0f172a;
+            background: var(--bg-primary);
             display: flex;
             align-items: center;
             justify-content: center;
             z-index: 9999;
-            transition: opacity 0.3s ease;
+            transition: opacity 0.5s ease;
         }
         
         .loading-content {
             text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1.5rem;
+            animation: fadeInUp 0.6s ease;
         }
         
         .loading-logo {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 0.75rem;
-            font-size: 1.75rem;
+            gap: 1rem;
+            font-size: 2rem;
             font-weight: 800;
-            color: #f8fafc;
-            margin-bottom: 1rem;
+            color: var(--text-primary);
+            margin-bottom: 2rem;
         }
         
         .loading-logo i {
-            color: #2563eb;
-            font-size: 2rem;
+            color: var(--primary);
+            font-size: 2.5rem;
+            animation: pulse 2s infinite;
         }
         
         .loading-spinner {
-            width: 40px;
-            height: 40px;
-            border: 3px solid #334155;
-            border-top: 3px solid #2563eb;
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--border-color);
+            border-top: 4px solid var(--primary);
             border-radius: 50%;
             animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
         }
         
         @keyframes spin {
@@ -120,31 +109,43 @@
             100% { transform: rotate(360deg); }
         }
         
-        .loading-content p {
-            color: #cbd5e1;
-            font-size: 1rem;
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
         }
         
-        /* Dashboard Header */
-        .dashboard-header {
-            background: #1e293b;
-            border-bottom: 1px solid #334155;
-            padding: 1rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 100;
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Dashboard Layout */
+        .dashboard {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .dashboard.hidden {
             display: none;
         }
         
         /* Mobile Header */
         .mobile-header {
-            display: block;
-            background: #1e293b;
-            border-bottom: 1px solid #334155;
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
             padding: 1rem;
             position: sticky;
             top: 0;
             z-index: 100;
+            box-shadow: var(--shadow);
         }
         
         .mobile-header-content {
@@ -159,82 +160,257 @@
             gap: 0.75rem;
             font-size: 1.5rem;
             font-weight: 800;
-            color: #f8fafc;
-            text-decoration: none;
+            color: var(--text-primary);
         }
         
         .logo i {
-            color: #2563eb;
+            color: var(--primary);
             font-size: 1.75rem;
         }
         
+        .header-actions {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--info));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        
         .hamburger-menu {
-            background: #1e293b;
-            border: 1px solid #334155;
-            color: #f8fafc;
-            padding: 0.5rem;
-            border-radius: 0.375rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.75rem;
+            border-radius: 0.5rem;
             cursor: pointer;
             font-size: 1.25rem;
-            transition: all 0.3s ease;
+            transition: var(--transition);
         }
         
         .hamburger-menu:hover {
-            background: #334155;
+            background: var(--bg-tertiary);
+            transform: scale(1.05);
         }
         
         /* Main Content */
         .main-content {
-            padding: 1.5rem 0 5rem 0;
-            min-height: calc(100vh - 80px);
+            flex: 1;
+            padding: 1rem;
+            max-width: 100%;
+            overflow-x: hidden;
         }
         
         .dashboard-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 1.5rem;
+            gap: 1rem;
+            max-width: 100%;
         }
         
         /* Cards */
         .card {
-            background: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 0.75rem;
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
             overflow: hidden;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+            box-shadow: var(--shadow);
         }
         
         .card:hover {
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
-            transform: translateY(-1px);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
         }
         
         .card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1.5rem 1.5rem 0 1.5rem;
-            margin-bottom: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-secondary);
         }
         
         .card-header h2 {
             display: flex;
             align-items: center;
             gap: 0.75rem;
-            font-size: 1.25rem;
+            font-size: 1.125rem;
             font-weight: 600;
-            color: #f8fafc;
+            color: var(--text-primary);
             margin: 0;
         }
         
         .card-header h2 i {
-            color: #2563eb;
-            font-size: 1.5rem;
+            color: var(--primary);
+            font-size: 1.25rem;
         }
         
         .card-content {
-            padding: 0 1.5rem 1.5rem 1.5rem;
+            padding: 1rem;
+        }
+        
+        /* Quick Stats */
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .stat-card:hover {
+            background: var(--bg-tertiary);
+            transform: scale(1.02);
+        }
+        
+        .stat-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .stat-value.profit {
+            color: var(--success);
+        }
+        
+        .stat-value.loss {
+            color: var(--danger);
+        }
+        
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        /* Bot Status */
+        .bot-status-card {
+            background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary));
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .bot-status-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .bot-status-info h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .bot-status-text {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+        
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 99px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .status-indicator.active {
+            background: rgba(22, 163, 74, 0.2);
+            color: var(--success);
+            border: 1px solid rgba(22, 163, 74, 0.3);
+        }
+        
+        .status-indicator.inactive {
+            background: rgba(220, 38, 38, 0.2);
+            color: var(--danger);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+            animation: pulse 2s infinite;
+        }
+        
+        /* Trading Settings */
+        .trading-form {
+            display: grid;
+            gap: 1rem;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .form-label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 0.875rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+            background: var(--bg-tertiary);
+        }
+        
+        .form-input::placeholder {
+            color: var(--text-muted);
         }
         
         /* Buttons */
@@ -243,18 +419,34 @@
             align-items: center;
             justify-content: center;
             gap: 0.5rem;
-            padding: 0.875rem 1.5rem;
+            padding: 1rem 1.5rem;
             border: none;
-            border-radius: 0.5rem;
+            border-radius: 0.75rem;
             font-size: 1rem;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: var(--transition);
             text-decoration: none;
             user-select: none;
             min-height: 48px;
             font-family: inherit;
-            line-height: 1;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
         }
         
         .btn:disabled {
@@ -264,181 +456,678 @@
         }
         
         .btn-primary {
-            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            background: linear-gradient(135deg, var(--primary), var(--primary-hover));
             color: white;
             box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
         }
         
         .btn-primary:hover:not(:disabled) {
-            transform: translateY(-1px);
-            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.5);
         }
         
         .btn-success {
-            background: linear-gradient(135deg, #16a34a, #15803d);
+            background: linear-gradient(135deg, var(--success), #15803d);
             color: white;
             box-shadow: 0 4px 14px rgba(22, 163, 74, 0.4);
         }
         
         .btn-success:hover:not(:disabled) {
-            transform: translateY(-1px);
-            box-shadow: 0 6px 20px rgba(22, 163, 74, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(22, 163, 74, 0.5);
         }
         
         .btn-danger {
-            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            background: linear-gradient(135deg, var(--danger), #b91c1c);
             color: white;
             box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4);
         }
         
         .btn-danger:hover:not(:disabled) {
-            transform: translateY(-1px);
-            box-shadow: 0 6px 20px rgba(220, 38, 38, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(220, 38, 38, 0.5);
         }
         
         .btn-outline {
             background: transparent;
-            border: 1px solid #334155;
-            color: #f8fafc;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
         }
         
         .btn-outline:hover:not(:disabled) {
-            background: #1e293b;
-            border-color: #475569;
+            background: var(--bg-secondary);
+            border-color: var(--primary);
+        }
+        
+        .btn-full {
+            width: 100%;
         }
         
         .btn-sm {
-            padding: 0.5rem 0.75rem;
+            padding: 0.5rem 1rem;
             font-size: 0.875rem;
             min-height: 36px;
         }
         
-        /* Account Stats */
-        .account-stats {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
+        /* Control Buttons */
+        .control-section {
+            margin-top: 1.5rem;
         }
         
-        .stat-item {
+        .control-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+        
+        /* API Status */
+        .api-status-section {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .api-status-indicator {
             display: flex;
             align-items: center;
             gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        
+        .api-status-indicator.connected {
+            color: var(--success);
+        }
+        
+        .api-status-indicator.error {
+            color: var(--danger);
+        }
+        
+        .api-status-indicator i {
+            font-size: 1.25rem;
+        }
+        
+        /* Position Cards */
+        .position-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
             padding: 1rem;
-            border: 1px solid #334155;
-            border-radius: 0.5rem;
-            background: #1e293b;
-            transition: all 0.3s ease;
+            margin-bottom: 0.75rem;
+            transition: var(--transition);
         }
         
-        .stat-item:hover {
-            background: #334155;
+        .position-card:hover {
+            background: var(--bg-tertiary);
             transform: translateY(-1px);
+            box-shadow: var(--shadow);
         }
         
-        .stat-icon {
-            width: 48px;
-            height: 48px;
+        .position-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .position-symbol {
+            font-weight: 700;
+            font-size: 1.125rem;
+            color: var(--text-primary);
+        }
+        
+        .position-side {
+            padding: 0.25rem 0.75rem;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .position-side.long {
+            background: rgba(22, 163, 74, 0.2);
+            color: var(--success);
+        }
+        
+        .position-side.short {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+        
+        .position-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        
+        .position-stat {
+            text-align: center;
+        }
+        
+        .position-stat-value {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+        
+        .position-stat-value.profit {
+            color: var(--success);
+        }
+        
+        .position-stat-value.loss {
+            color: var(--danger);
+        }
+        
+        .position-stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 0.25rem;
+        }
+        
+        /* Activity Items */
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.875rem;
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-item:hover {
+            background: var(--bg-secondary);
+        }
+        
+        .activity-icon {
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.25rem;
+            font-size: 1rem;
             color: white;
             flex-shrink: 0;
         }
         
-        .stat-icon.primary {
-            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        .activity-icon.buy {
+            background: linear-gradient(135deg, var(--success), #15803d);
         }
         
-        .stat-icon.success {
-            background: linear-gradient(135deg, #16a34a, #15803d);
+        .activity-icon.sell {
+            background: linear-gradient(135deg, var(--warning), #ea580c);
         }
         
-        .stat-icon.warning {
-            background: linear-gradient(135deg, #f59e0b, #ea580c);
-        }
-        
-        .stat-icon.info {
-            background: linear-gradient(135deg, #0891b2, #0e7490);
-        }
-        
-        .stat-info {
+        .activity-content {
             flex: 1;
             min-width: 0;
         }
         
-        .stat-value {
-            font-size: 1.125rem;
-            font-weight: 700;
-            color: #f8fafc;
-            line-height: 1.2;
+        .activity-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+            font-size: 0.9rem;
         }
         
-        .stat-label {
+        .activity-subtitle {
             font-size: 0.75rem;
-            color: #cbd5e1;
+            color: var(--text-muted);
+        }
+        
+        .activity-pnl {
+            text-align: right;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .activity-pnl.profit {
+            color: var(--success);
+        }
+        
+        .activity-pnl.loss {
+            color: var(--danger);
+        }
+        
+        /* Empty States */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-muted);
+        }
+        
+        .empty-state i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+        
+        .empty-state h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+        
+        .empty-state p {
+            font-size: 0.875rem;
+            line-height: 1.5;
+            max-width: 280px;
+        }
+        
+        /* Modals */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            padding: 1rem;
+            backdrop-filter: blur(8px);
+        }
+        
+        .modal.show {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            animation: modalSlideIn 0.3s ease;
+            box-shadow: var(--shadow-xl);
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+        }
+        
+        .modal-header h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .modal-close {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            font-size: 1.25rem;
+            transition: var(--transition);
+        }
+        
+        .modal-close:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+        
+        .modal-body {
+            padding: 1.5rem;
+        }
+        
+        .modal-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+        
+        /* Toast Notifications */
+        .toast {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            box-shadow: var(--shadow-lg);
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            z-index: 10001;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            max-width: 400px;
+            min-width: 300px;
+        }
+        
+        .toast.show {
+            transform: translateX(0);
+        }
+        
+        .toast-icon {
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+        
+        .toast-message {
+            font-size: 0.875rem;
+            color: var(--text-primary);
+            line-height: 1.4;
+            flex: 1;
+        }
+        
+        .toast-close {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 0.25rem;
+            border-radius: 0.25rem;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .toast-close:hover {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+        
+        /* TP/SL Recommendations */
+        .tp-sl-recommendations {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .recommendation-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        
+        .recommendation-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+        }
+        
+        .recommendation-item {
+            text-align: center;
+            padding: 0.5rem;
+            background: var(--bg-tertiary);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .recommendation-item:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .recommendation-value {
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+        
+        .recommendation-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            margin-top: 0.125rem;
         }
         
-        /* Responsive */
+        /* Usage Guide */
+        .usage-guide {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(8, 145, 178, 0.1));
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .guide-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .guide-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .guide-step {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+        
+        .step-number {
+            width: 24px;
+            height: 24px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-card);
+            z-index: 9999;
+            transition: left 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .mobile-menu.show {
+            left: 0;
+        }
+        
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .mobile-menu-close {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-size: 1.25rem;
+        }
+        
+        .mobile-menu-items {
+            flex: 1;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .mobile-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+        
+        .mobile-menu-item:hover {
+            background: var(--bg-secondary);
+            border-color: var(--border-color);
+        }
+        
+        .mobile-menu-item i {
+            font-size: 1.25rem;
+            color: var(--primary);
+            width: 24px;
+            text-align: center;
+        }
+        
+        /* Responsive Design */
         @media (min-width: 768px) {
-            .dashboard-header {
-                display: block;
-            }
-            
-            .mobile-header {
-                display: none;
-            }
-            
             .main-content {
-                padding-bottom: 1.5rem;
+                padding: 2rem;
             }
             
             .dashboard-grid {
                 grid-template-columns: repeat(2, 1fr);
-                gap: 2rem;
+                gap: 1.5rem;
             }
             
-            .account-stats {
-                grid-template-columns: repeat(2, 1fr);
+            .quick-stats {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .form-row {
+                grid-template-columns: repeat(3, 1fr);
             }
         }
         
         @media (min-width: 1024px) {
             .dashboard-grid {
-                grid-template-columns: 1fr 1fr;
+                grid-template-columns: 2fr 1fr;
             }
             
-            .account-stats {
-                grid-template-columns: repeat(4, 1fr);
+            .main-content {
+                padding: 2rem 3rem;
             }
         }
         
-        /* Mobile specific */
-        @media (max-width: 360px) {
-            .account-stats {
-                grid-template-columns: 1fr;
-                gap: 0.75rem;
-            }
-            
-            .stat-item {
+        @media (max-width: 480px) {
+            .main-content {
                 padding: 0.75rem;
             }
             
-            .stat-icon {
-                width: 40px;
-                height: 40px;
-                font-size: 1rem;
+            .card-header,
+            .card-content {
+                padding: 0.875rem;
+            }
+            
+            .quick-stats {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .control-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .toast {
+                left: 0.5rem;
+                right: 0.5rem;
+                min-width: auto;
+                max-width: none;
+                transform: translateY(-100px);
+            }
+            
+            .toast.show {
+                transform: translateY(0);
             }
         }
         
-        /* CSS loading indicator */
-        body:not(.css-loaded) .dashboard {
-            /* Minimal styling while main CSS loads */
+        /* Utility Classes */
+        .hidden { display: none !important; }
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+        .opacity-50 { opacity: 0.5; }
+        .cursor-pointer { cursor: pointer; }
+        .select-none { user-select: none; }
+        .break-words { word-break: break-word; }
+        
+        /* Focus states for accessibility */
+        .btn:focus-visible,
+        .form-input:focus-visible,
+        .mobile-menu-item:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+        
+        /* Reduced motion support */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
         }
     </style>
 </head>
@@ -457,37 +1146,6 @@
 
     <!-- Dashboard -->
     <div id="dashboard" class="dashboard hidden">
-        <!-- Desktop Header -->
-        <header class="dashboard-header">
-            <div class="container">
-                <div class="header-content">
-                    <div class="logo">
-                        <i class="fas fa-chart-line"></i>
-                        <span>EzyagoTrading</span>
-                    </div>
-                    
-                    <div class="header-info">
-                        <div class="user-info">
-                            <span id="user-name">Kullanıcı</span>
-                            <div class="subscription-badge" id="subscription-badge">
-                                <i class="fas fa-crown"></i>
-                                <span id="subscription-text">Premium</span>
-                            </div>
-                        </div>
-                        
-                        <div class="header-actions">
-                            <button class="btn btn-outline btn-sm" id="settings-btn">
-                                <i class="fas fa-cog"></i>
-                            </button>
-                            <button class="btn btn-danger btn-sm" id="logout-btn">
-                                <i class="fas fa-sign-out-alt"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </header>
-
         <!-- Mobile Header -->
         <header class="mobile-header">
             <div class="mobile-header-content">
@@ -495,263 +1153,261 @@
                     <i class="fas fa-chart-line"></i>
                     <span>EzyagoTrading</span>
                 </div>
-                <button class="hamburger-menu" id="hamburger-menu">
-                    <i class="fas fa-bars"></i>
-                </button>
+                <div class="header-actions">
+                    <div class="user-avatar" id="user-avatar">U</div>
+                    <button class="hamburger-menu" id="hamburger-menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
             </div>
         </header>
 
         <!-- Mobile Menu -->
         <div class="mobile-menu" id="mobile-menu">
-            <div class="mobile-menu-content">
-                <div class="mobile-menu-header">
-                    <div class="logo">
-                        <i class="fas fa-chart-line"></i>
-                        <span>EzyagoTrading</span>
-                    </div>
-                    <button class="mobile-menu-close" id="mobile-menu-close">
-                        <i class="fas fa-times"></i>
-                    </button>
+            <div class="mobile-menu-header">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>EzyagoTrading</span>
                 </div>
-                
-                <div class="mobile-menu-items">
-                    <a href="#" class="mobile-menu-item" id="mobile-api-btn">
-                        <i class="fas fa-key"></i>
-                        <span>API Anahtarları</span>
-                    </a>
-                    <a href="#" class="mobile-menu-item" id="mobile-purchase-btn">
-                        <i class="fas fa-credit-card"></i>
-                        <span>Abonelik Satın Al</span>
-                    </a>
-                    <a href="#" class="mobile-menu-item" id="mobile-support-btn">
-                        <i class="fas fa-life-ring"></i>
-                        <span>Destek</span>
-                    </a>
-                    <a href="#" class="mobile-menu-item" id="mobile-logout-btn">
-                        <i class="fas fa-sign-out-alt"></i>
-                        <span>Çıkış Yap</span>
-                    </a>
-                </div>
+                <button class="mobile-menu-close" id="mobile-menu-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="mobile-menu-items">
+                <a href="#" class="mobile-menu-item" id="mobile-api-btn">
+                    <i class="fas fa-key"></i>
+                    <span>API Anahtarları</span>
+                </a>
+                <a href="#" class="mobile-menu-item" id="mobile-purchase-btn">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Abonelik Satın Al</span>
+                </a>
+                <a href="#" class="mobile-menu-item" id="mobile-support-btn">
+                    <i class="fas fa-life-ring"></i>
+                    <span>Destek</span>
+                </a>
+                <a href="#" class="mobile-menu-item" id="mobile-logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Çıkış Yap</span>
+                </a>
             </div>
         </div>
 
         <!-- Main Content -->
         <main class="main-content">
-            <div class="container">
-                <div class="dashboard-grid">
-                    <!-- User Profile Card -->
+            <div class="dashboard-grid">
+                <!-- Left Column -->
+                <div class="left-column">
+                    <!-- Quick Stats -->
                     <div class="card">
                         <div class="card-header">
                             <h2>
-                                <i class="fas fa-user"></i>
-                                Hesap Bilgileri
+                                <i class="fas fa-tachometer-alt"></i>
+                                Hesap Özeti
                             </h2>
-                            <button class="btn btn-outline btn-sm" id="refresh-account-btn">
-                                <i class="fas fa-sync-alt"></i>
-                            </button>
                         </div>
                         <div class="card-content">
-                            <div class="account-stats">
-                                <div class="stat-item">
-                                    <div class="stat-icon primary">
-                                        <i class="fas fa-wallet"></i>
-                                    </div>
-                                    <div class="stat-info">
-                                        <div class="stat-value" id="total-balance">0.00 USDT</div>
-                                        <div class="stat-label">Toplam Bakiye</div>
-                                    </div>
+                            <div class="quick-stats">
+                                <div class="stat-card">
+                                    <div class="stat-value" id="total-balance">0.00 USDT</div>
+                                    <div class="stat-label">Bakiye</div>
                                 </div>
-                                
-                                <div class="stat-item">
-                                    <div class="stat-icon success">
-                                        <i class="fas fa-chart-line"></i>
-                                    </div>
-                                    <div class="stat-info">
-                                        <div class="stat-value" id="total-trades">0</div>
-                                        <div class="stat-label">Toplam İşlem</div>
-                                    </div>
+                                <div class="stat-card">
+                                    <div class="stat-value profit" id="total-pnl">+0.00</div>
+                                    <div class="stat-label">Toplam P&L</div>
                                 </div>
-                                
-                                <div class="stat-item">
-                                    <div class="stat-icon warning">
-                                        <i class="fas fa-percentage"></i>
-                                    </div>
-                                    <div class="stat-info">
-                                        <div class="stat-value" id="win-rate">0%</div>
-                                        <div class="stat-label">Başarı Oranı</div>
-                                    </div>
+                                <div class="stat-card">
+                                    <div class="stat-value" id="total-trades">0</div>
+                                    <div class="stat-label">İşlemler</div>
                                 </div>
-                                
-                                <div class="stat-item">
-                                    <div class="stat-icon info">
-                                        <i class="fas fa-coins"></i>
-                                    </div>
-                                    <div class="stat-info">
-                                        <div class="stat-value" id="total-pnl">+0.00 USDT</div>
-                                        <div class="stat-label">Toplam P&L</div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="subscription-info">
-                                <h3>Abonelik Durumu</h3>
-                                <div class="subscription-details">
-                                    <div class="subscription-status">
-                                        <span>Durum:</span>
-                                        <span class="status-badge trial" id="sub-status-badge">
-                                            <i class="fas fa-clock"></i>
-                                            <span>Deneme</span>
-                                        </span>
-                                    </div>
-                                    <div class="subscription-status">
-                                        <span>Kalan Süre:</span>
-                                        <span id="days-remaining">7 gün kaldı</span>
-                                    </div>
-                                    <p class="subscription-note" id="subscription-note">
-                                        Aboneliğiniz aktif durumda.
-                                    </p>
+                                <div class="stat-card">
+                                    <div class="stat-value" id="win-rate">0%</div>
+                                    <div class="stat-label">Başarı</div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Bot Control Card -->
+                    <!-- Bot Control -->
                     <div class="card">
                         <div class="card-header">
                             <h2>
                                 <i class="fas fa-robot"></i>
                                 Bot Kontrolü
                             </h2>
-                            <div class="bot-status">
-                                <div class="status-dot" id="status-dot"></div>
-                                <span id="status-text">Durduruldu</span>
-                            </div>
                         </div>
                         <div class="card-content">
+                            <!-- Bot Status -->
+                            <div class="bot-status-card">
+                                <div class="bot-status-header">
+                                    <div class="bot-status-info">
+                                        <h3>Bot Durumu</h3>
+                                        <p class="bot-status-text" id="status-message-text">Bot hazır</p>
+                                    </div>
+                                    <div class="status-indicator inactive" id="status-indicator">
+                                        <div class="status-dot"></div>
+                                        <span id="status-text">Durduruldu</span>
+                                    </div>
+                                </div>
+                            </div>
+
                             <!-- API Status -->
-                            <div class="api-status-box" id="api-status">
+                            <div class="api-status-section" id="api-status">
                                 <div class="api-status-indicator error" id="api-status-indicator">
                                     <i class="fas fa-key"></i>
                                     <span>API anahtarları gerekli</span>
                                 </div>
-                                <button class="btn btn-primary btn-sm" id="manage-api-btn">
+                                <button class="btn btn-primary btn-full btn-sm" id="manage-api-btn">
+                                    <i class="fas fa-plus"></i>
                                     API Anahtarlarını Ekle
                                 </button>
                             </div>
 
                             <!-- Trading Settings -->
                             <div class="trading-settings" id="trading-settings" style="display: none;">
-                                <div class="setting-row">
-                                    <div class="setting-group">
-                                        <label for="symbol-select">Trading Çifti:</label>
-                                        <select id="symbol-select" class="form-input">
-                                            <option value="BTCUSDT">BTC/USDT</option>
-                                            <option value="ETHUSDT">ETH/USDT</option>
-                                            <option value="BNBUSDT">BNB/USDT</option>
-                                        </select>
+                                <form class="trading-form">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label" for="symbol-select">
+                                                <i class="fas fa-coins"></i>
+                                                Coin
+                                            </label>
+                                            <select id="symbol-select" class="form-input">
+                                                <option value="BTCUSDT">BTC/USDT</option>
+                                                <option value="ETHUSDT">ETH/USDT</option>
+                                                <option value="BNBUSDT">BNB/USDT</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label class="form-label" for="timeframe-select">
+                                                <i class="fas fa-clock"></i>
+                                                Zaman
+                                            </label>
+                                            <select id="timeframe-select" class="form-input">
+                                                <option value="5m">5 Dakika</option>
+                                                <option value="15m" selected>15 Dakika</option>
+                                                <option value="30m">30 Dakika</option>
+                                                <option value="1h">1 Saat</option>
+                                                <option value="4h">4 Saat</option>
+                                            </select>
+                                        </div>
                                     </div>
                                     
-                                    <div class="setting-group">
-                                        <label for="timeframe-select">Zaman Dilimi:</label>
-                                        <select id="timeframe-select" class="form-input">
-                                            <option value="5m">5 Dakika</option>
-                                            <option value="15m" selected>15 Dakika</option>
-                                            <option value="30m">30 Dakika</option>
-                                            <option value="1h">1 Saat</option>
-                                            <option value="4h">4 Saat</option>
-                                        </select>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label" for="leverage-select">
+                                                <i class="fas fa-chart-line"></i>
+                                                Kaldıraç
+                                            </label>
+                                            <select id="leverage-select" class="form-input">
+                                                <option value="5">5x</option>
+                                                <option value="10" selected>10x</option>
+                                                <option value="20">20x</option>
+                                                <option value="50">50x</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label class="form-label" for="order-size">
+                                                <i class="fas fa-dollar-sign"></i>
+                                                Tutar (USDT)
+                                            </label>
+                                            <input type="number" id="order-size" class="form-input" value="35" min="10" max="1000" step="5">
+                                        </div>
                                     </div>
                                     
-                                    <div class="setting-group">
-                                        <label for="leverage-select">Kaldıraç:</label>
-                                        <select id="leverage-select" class="form-input">
-                                            <option value="5">5x</option>
-                                            <option value="10" selected>10x</option>
-                                            <option value="20">20x</option>
-                                            <option value="50">50x</option>
-                                        </select>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label" for="stop-loss">
+                                                <i class="fas fa-shield-alt"></i>
+                                                Stop Loss (%)
+                                            </label>
+                                            <input type="number" id="stop-loss" class="form-input" value="2" min="0.1" max="25" step="0.1">
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label class="form-label" for="take-profit">
+                                                <i class="fas fa-target"></i>
+                                                Take Profit (%)
+                                            </label>
+                                            <input type="number" id="take-profit" class="form-input" value="4" min="0.1" max="50" step="0.1">
+                                        </div>
                                     </div>
-                                </div>
-                                
-                                <div class="setting-row">
-                                    <div class="setting-group">
-                                        <label for="order-size">İşlem Tutarı (USDT):</label>
-                                        <input type="number" id="order-size" class="form-input" value="35" min="10" max="1000" step="5">
-                                    </div>
-                                    
-                                    <div class="setting-group">
-                                        <label for="max-daily-trades">Günlük Max İşlem:</label>
-                                        <input type="number" id="max-daily-trades" class="form-input" value="10" min="1" max="50">
-                                    </div>
-                                </div>
-                                
-                                <div class="setting-row">
-                                    <div class="setting-group">
-                                        <label for="stop-loss">Stop Loss (%):</label>
-                                        <input type="number" id="stop-loss" class="form-input" value="2" min="0.1" max="25" step="0.1">
-                                    </div>
-                                    
-                                    <div class="setting-group">
-                                        <label for="take-profit">Take Profit (%):</label>
-                                        <input type="number" id="take-profit" class="form-input" value="4" min="0.1" max="50" step="0.1">
-                                    </div>
-                                </div>
 
-                                <!-- Advanced Settings -->
-                                <div class="advanced-settings">
-                                    <div class="settings-header" onclick="toggleAdvancedSettings()">
-                                        <h4>Gelişmiş Ayarlar</h4>
-                                        <button type="button" class="settings-toggle" id="advanced-toggle">
-                                            <i class="fas fa-chevron-down"></i>
-                                        </button>
+                                    <!-- TP/SL Recommendations -->
+                                    <div class="tp-sl-recommendations" id="tp-sl-recommendations">
+                                        <div class="recommendation-header">
+                                            <i class="fas fa-lightbulb"></i>
+                                            <span id="timeframe-recommendations">15 Dakika için Öneriler</span>
+                                        </div>
+                                        <div class="recommendation-grid">
+                                            <div class="recommendation-item" onclick="setTPSL(0.3, 0.6)">
+                                                <div class="recommendation-value">SL: 0.3% | TP: 0.6%</div>
+                                                <div class="recommendation-label">Güvenli</div>
+                                            </div>
+                                            <div class="recommendation-item" onclick="setTPSL(0.5, 1.0)">
+                                                <div class="recommendation-value">SL: 0.5% | TP: 1.0%</div>
+                                                <div class="recommendation-label">Dengeli</div>
+                                            </div>
+                                            <div class="recommendation-item" onclick="setTPSL(1.0, 2.0)">
+                                                <div class="recommendation-value">SL: 1.0% | TP: 2.0%</div>
+                                                <div class="recommendation-label">Agresif</div>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div class="advanced-settings-content" id="advanced-settings-content">
-                                        <label class="checkbox-label">
-                                            <input type="checkbox" id="auto-compound" checked>
-                                            <span>Otomatik Bileşik Faiz (Kazançları yeniden yatır)</span>
-                                        </label>
-                                        <label class="checkbox-label">
-                                            <input type="checkbox" id="manual-trading">
-                                            <span>Manuel Trading İzni (Bot dışında işlem yapabilme)</span>
-                                        </label>
-                                        <label class="checkbox-label">
-                                            <input type="checkbox" id="notifications-enabled" checked>
-                                            <span>Bildirimler Aktif</span>
-                                        </label>
+
+                                    <!-- Usage Guide -->
+                                    <div class="usage-guide">
+                                        <div class="guide-header">
+                                            <i class="fas fa-question-circle"></i>
+                                            <span>Nasıl Kullanılır?</span>
+                                        </div>
+                                        <div class="guide-steps">
+                                            <div class="guide-step">
+                                                <div class="step-number">1</div>
+                                                <span>API anahtarlarınızı ekleyin</span>
+                                            </div>
+                                            <div class="guide-step">
+                                                <div class="step-number">2</div>
+                                                <span>Trading ayarlarını yapılandırın</span>
+                                            </div>
+                                            <div class="guide-step">
+                                                <div class="step-number">3</div>
+                                                <span>Bot'u başlatın ve izleyin</span>
+                                            </div>
+                                        </div>
                                     </div>
-                                </div>
+                                </form>
                             </div>
 
                             <!-- Control Buttons -->
-                            <div class="control-buttons" id="control-buttons" style="display: none;">
-                                <button class="btn btn-success" id="start-bot-btn">
-                                    <i class="fas fa-play"></i>
-                                    Bot'u Başlat
-                                </button>
-                                <button class="btn btn-danger" id="stop-bot-btn" disabled>
-                                    <i class="fas fa-stop"></i>
-                                    Bot'u Durdur
-                                </button>
-                            </div>
-
-                            <!-- Status Message -->
-                            <div class="status-message info">
-                                <i class="fas fa-info-circle"></i>
-                                <span id="status-message-text">Bot'u çalıştırmak için API anahtarlarınızı eklemelisiniz.</span>
+                            <div class="control-section" id="control-section" style="display: none;">
+                                <div class="control-buttons">
+                                    <button class="btn btn-success btn-full" id="start-bot-btn">
+                                        <i class="fas fa-play"></i>
+                                        Bot'u Başlat
+                                    </button>
+                                    <button class="btn btn-danger btn-full" id="stop-bot-btn" disabled>
+                                        <i class="fas fa-stop"></i>
+                                        Bot'u Durdur
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Positions Card -->
+                <!-- Right Column -->
+                <div class="right-column">
+                    <!-- Positions -->
                     <div class="card">
                         <div class="card-header">
                             <h2>
                                 <i class="fas fa-chart-bar"></i>
                                 Açık Pozisyonlar
                             </h2>
-                            <button class="btn btn-outline btn-sm" id="refresh-positions-btn">
-                                <i class="fas fa-sync-alt"></i>
-                            </button>
                         </div>
                         <div class="card-content">
                             <div id="positions-container">
@@ -764,16 +1420,13 @@
                         </div>
                     </div>
 
-                    <!-- Recent Activity Card -->
+                    <!-- Recent Activity -->
                     <div class="card">
                         <div class="card-header">
                             <h2>
                                 <i class="fas fa-history"></i>
                                 Son İşlemler
                             </h2>
-                            <button class="btn btn-outline btn-sm" id="refresh-activity-btn">
-                                <i class="fas fa-sync-alt"></i>
-                            </button>
                         </div>
                         <div class="card-content">
                             <div id="activity-list">
@@ -803,44 +1456,49 @@
                 </button>
             </div>
             <div class="modal-body">
-                <div class="api-instructions">
-                    <h4><i class="fas fa-info-circle"></i> Binance API Anahtarı Nasıl Alınır?</h4>
-                    <ol>
-                        <li>Binance hesabınıza giriş yapın</li>
-                        <li>API Management → Create API bölümüne gidin</li>
-                        <li>API Key oluşturun ve "Enable Futures" seçeneğini işaretleyin</li>
-                        <li>IP Restriction'a aşağıdaki IP'leri ekleyin:</li>
-                    </ol>
-                    
-                    <div class="server-ips-container">
-                        <div class="server-ips-box">
-                            <span class="server-ips-text" id="server-ips-text">IP adresleri yükleniyor...</span>
-                            <button type="button" class="copy-btn" id="copy-ips-btn" title="IP'leri kopyala">
-                                <i class="fas fa-copy"></i>
-                            </button>
+                <div class="usage-guide">
+                    <div class="guide-header">
+                        <i class="fas fa-info-circle"></i>
+                        <span>API Anahtarı Nasıl Alınır?</span>
+                    </div>
+                    <div class="guide-steps">
+                        <div class="guide-step">
+                            <div class="step-number">1</div>
+                            <span>Binance hesabınıza giriş yapın</span>
+                        </div>
+                        <div class="guide-step">
+                            <div class="step-number">2</div>
+                            <span>API Management → Create API</span>
+                        </div>
+                        <div class="guide-step">
+                            <div class="step-number">3</div>
+                            <span>"Enable Futures" seçeneğini işaretleyin</span>
+                        </div>
+                        <div class="guide-step">
+                            <div class="step-number">4</div>
+                            <span>IP kısıtlaması ekleyin (güvenlik için)</span>
                         </div>
                     </div>
                 </div>
 
-                <form id="api-form">
+                <form id="api-form" class="trading-form">
                     <div class="form-group">
-                        <label for="api-key">API Key:</label>
+                        <label class="form-label" for="api-key">
+                            <i class="fas fa-key"></i>
+                            API Key
+                        </label>
                         <input type="text" id="api-key" class="form-input" placeholder="Binance API Key" required>
                     </div>
                     
                     <div class="form-group">
-                        <label for="api-secret">API Secret:</label>
+                        <label class="form-label" for="api-secret">
+                            <i class="fas fa-lock"></i>
+                            API Secret
+                        </label>
                         <input type="password" id="api-secret" class="form-input" placeholder="Binance API Secret" required>
                     </div>
                     
-                    <div class="form-group">
-                        <label class="checkbox-label">
-                            <input type="checkbox" id="api-testnet">
-                            <span>Testnet kullan (demo trading)</span>
-                        </label>
-                    </div>
-                    
-                    <div class="api-test-result" id="api-test-result"></div>
+                    <div class="api-test-result" id="api-test-result" style="display: none;"></div>
                 </form>
             </div>
             <div class="modal-footer">
@@ -866,23 +1524,30 @@
                 </button>
             </div>
             <div class="modal-body">
-                <div class="payment-section">
-                    <div class="payment-amount" id="payment-amount">$15/Ay</div>
-                    
-                    <div class="form-group">
-                        <label>TRC20 (USDT) Ödeme Adresi:</label>
-                        <div class="payment-address">
-                            <span id="payment-address-text">Yükleniyor...</span>
-                            <button type="button" class="copy-btn" id="copy-address-btn">
-                                <i class="fas fa-copy"></i>
-                            </button>
-                        </div>
+                <div class="text-center" style="margin-bottom: 1.5rem;">
+                    <div style="font-size: 2rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem;" id="payment-amount">$15/Ay</div>
+                    <p style="color: var(--text-secondary);">Premium abonelik ile sınırsız trading</p>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-wallet"></i>
+                        TRC20 (USDT) Ödeme Adresi
+                    </label>
+                    <div style="display: flex; align-items: center; gap: 0.75rem; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 0.5rem; padding: 1rem;">
+                        <span id="payment-address-text" style="flex: 1; font-family: monospace; font-size: 0.875rem; word-break: break-all;">Yükleniyor...</span>
+                        <button type="button" class="btn btn-outline btn-sm" id="copy-address-btn">
+                            <i class="fas fa-copy"></i>
+                        </button>
                     </div>
-                    
-                    <div class="form-group">
-                        <label for="transaction-hash">İşlem Hash'i:</label>
-                        <input type="text" id="transaction-hash" class="form-input" placeholder="Ödeme sonrası işlem hash'ini girin" required>
-                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="transaction-hash">
+                        <i class="fas fa-receipt"></i>
+                        İşlem Hash'i
+                    </label>
+                    <input type="text" id="transaction-hash" class="form-input" placeholder="Ödeme sonrası işlem hash'ini girin" required>
                 </div>
             </div>
             <div class="modal-footer">
@@ -909,7 +1574,10 @@
             </div>
             <div class="modal-body">
                 <div class="form-group">
-                    <label for="support-subject">Konu:</label>
+                    <label class="form-label" for="support-subject">
+                        <i class="fas fa-tag"></i>
+                        Konu
+                    </label>
                     <select id="support-subject" class="form-input" required>
                         <option value="">Konu seçin</option>
                         <option value="api-problem">API Bağlantı Sorunu</option>
@@ -922,15 +1590,18 @@
                 </div>
                 
                 <div class="form-group">
-                    <label for="support-message">Mesajınız:</label>
-                    <textarea id="support-message" class="form-input support-message" rows="5" placeholder="Sorununuzu detaylı olarak açıklayın..." required></textarea>
+                    <label class="form-label" for="support-message">
+                        <i class="fas fa-comment"></i>
+                        Mesajınız
+                    </label>
+                    <textarea id="support-message" class="form-input" rows="5" placeholder="Sorununuzu detaylı olarak açıklayın..." required style="resize: vertical; min-height: 120px;"></textarea>
                 </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-outline" id="cancel-support-btn">İptal</button>
                 <button type="button" class="btn btn-primary" id="send-support-btn">
                     <i class="fas fa-paper-plane"></i>
-                    Destek Talebi Gönder
+                    Gönder
                 </button>
             </div>
         </div>
@@ -938,10 +1609,8 @@
 
     <!-- Toast Notification -->
     <div class="toast" id="toast">
-        <div class="toast-content">
-            <i class="toast-icon fas fa-info-circle"></i>
-            <span class="toast-message" id="toast-message">Bildirim mesajı</span>
-        </div>
+        <i class="toast-icon fas fa-info-circle"></i>
+        <span class="toast-message" id="toast-message">Bildirim mesajı</span>
         <button class="toast-close" id="toast-close">
             <i class="fas fa-times"></i>
         </button>
@@ -959,40 +1628,331 @@
     <script src="/static/dashboard.js"></script>
     
     <script>
-        // Advanced settings toggle
-        function toggleAdvancedSettings() {
-            const content = document.getElementById('advanced-settings-content');
-            const toggle = document.getElementById('advanced-toggle');
-            
-            if (content && toggle) {
-                const isShowing = content.classList.contains('show');
-                
-                if (isShowing) {
-                    content.classList.remove('show');
-                    toggle.innerHTML = '<i class="fas fa-chevron-down"></i>';
-                } else {
-                    content.classList.add('show');
-                    toggle.innerHTML = '<i class="fas fa-chevron-up"></i>';
-                }
-            }
+        // Global variables
+        let firebaseApp = null;
+        let auth = null;
+        let database = null;
+        let currentUser = null;
+        let botRunning = false;
+        let apiConnected = false;
+        
+        // TP/SL Recommendations based on timeframe
+        const tpslRecommendations = {
+            '5m': [
+                { sl: 0.2, tp: 0.4, label: 'Güvenli' },
+                { sl: 0.3, tp: 0.6, label: 'Dengeli' },
+                { sl: 0.5, tp: 1.0, label: 'Agresif' }
+            ],
+            '15m': [
+                { sl: 0.3, tp: 0.6, label: 'Güvenli' },
+                { sl: 0.5, tp: 1.0, label: 'Dengeli' },
+                { sl: 1.0, tp: 2.0, label: 'Agresif' }
+            ],
+            '30m': [
+                { sl: 0.5, tp: 1.0, label: 'Güvenli' },
+                { sl: 0.8, tp: 1.6, label: 'Dengeli' },
+                { sl: 1.5, tp: 3.0, label: 'Agresif' }
+            ],
+            '1h': [
+                { sl: 1.0, tp: 2.0, label: 'Güvenli' },
+                { sl: 1.5, tp: 3.0, label: 'Dengeli' },
+                { sl: 2.5, tp: 5.0, label: 'Agresif' }
+            ],
+            '4h': [
+                { sl: 2.0, tp: 4.0, label: 'Güvenli' },
+                { sl: 3.0, tp: 6.0, label: 'Dengeli' },
+                { sl: 5.0, tp: 10.0, label: 'Agresif' }
+            ]
+        };
+        
+        // Set TP/SL values
+        function setTPSL(sl, tp) {
+            document.getElementById('stop-loss').value = sl;
+            document.getElementById('take-profit').value = tp;
+            showToast(`TP/SL ayarlandı: SL ${sl}% | TP ${tp}%`, 'success');
         }
         
-        // Additional CSS loading check
-        document.addEventListener('DOMContentLoaded', function() {
-            console.log('🎨 Dashboard HTML fully loaded');
+        // Update TP/SL recommendations based on timeframe
+        function updateTPSLRecommendations() {
+            const timeframe = document.getElementById('timeframe-select').value;
+            const recommendations = tpslRecommendations[timeframe] || tpslRecommendations['15m'];
             
-            // Check if external CSS loaded after 2 seconds
+            document.getElementById('timeframe-recommendations').textContent = 
+                `${getTimeframeName(timeframe)} için Öneriler`;
+            
+            const grid = document.querySelector('.recommendation-grid');
+            grid.innerHTML = recommendations.map(rec => `
+                <div class="recommendation-item" onclick="setTPSL(${rec.sl}, ${rec.tp})">
+                    <div class="recommendation-value">SL: ${rec.sl}% | TP: ${rec.tp}%</div>
+                    <div class="recommendation-label">${rec.label}</div>
+                </div>
+            `).join('');
+        }
+        
+        function getTimeframeName(timeframe) {
+            const names = {
+                '5m': '5 Dakika',
+                '15m': '15 Dakika', 
+                '30m': '30 Dakika',
+                '1h': '1 Saat',
+                '4h': '4 Saat'
+            };
+            return names[timeframe] || timeframe;
+        }
+        
+        // Show toast notification
+        function showToast(message, type = 'info', duration = 5000) {
+            const toast = document.getElementById('toast');
+            const icon = toast.querySelector('.toast-icon');
+            const messageEl = document.getElementById('toast-message');
+            
+            const icons = {
+                success: 'fas fa-check-circle',
+                error: 'fas fa-exclamation-circle',
+                warning: 'fas fa-exclamation-triangle',
+                info: 'fas fa-info-circle'
+            };
+            
+            const colors = {
+                success: 'var(--success)',
+                error: 'var(--danger)',
+                warning: 'var(--warning)',
+                info: 'var(--info)'
+            };
+            
+            icon.className = `toast-icon ${icons[type] || icons.info}`;
+            icon.style.color = colors[type] || colors.info;
+            messageEl.textContent = message;
+            
+            toast.classList.add('show');
+            
             setTimeout(() => {
-                const allLoaded = document.querySelectorAll('link[rel="stylesheet"]').length > 0;
-                console.log(`📊 CSS links found: ${allLoaded}`);
+                toast.classList.remove('show');
+            }, duration);
+        }
+        
+        // Format currency
+        function formatCurrency(amount, currency = 'USDT') {
+            const num = parseFloat(amount) || 0;
+            const sign = num >= 0 ? '+' : '';
+            return `${sign}${num.toLocaleString('tr-TR', { 
+                minimumFractionDigits: 2, 
+                maximumFractionDigits: 2 
+            })} ${currency}`;
+        }
+        
+        // Format percentage
+        function formatPercentage(value) {
+            const num = parseFloat(value) || 0;
+            const sign = num >= 0 ? '+' : '';
+            return `${sign}${num.toFixed(1)}%`;
+        }
+        
+        // Render positions
+        function renderPositions(positions) {
+            const container = document.getElementById('positions-container');
+            
+            if (!positions || positions.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Açık Pozisyon Yok</h3>
+                        <p>Bot başlatıldığında pozisyonlar burada görünecek</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const positionsHTML = positions.map(position => {
+                const pnlClass = position.unrealizedPnl >= 0 ? 'profit' : 'loss';
+                const sideClass = position.positionSide.toLowerCase();
+                const pnlPercentage = ((position.unrealizedPnl / (parseFloat(position.positionAmt) * parseFloat(position.entryPrice))) * 100).toFixed(2);
                 
-                // If external CSS didn't load, ensure critical CSS is working
-                if (!document.body.classList.contains('css-loaded')) {
-                    console.log('⚠️ External CSS not detected, using critical CSS');
-                    document.body.classList.add('css-fallback');
+                return `
+                    <div class="position-card">
+                        <div class="position-header">
+                            <span class="position-symbol">${position.symbol}</span>
+                            <span class="position-side ${sideClass}">${position.positionSide}</span>
+                        </div>
+                        <div class="position-stats">
+                            <div class="position-stat">
+                                <div class="position-stat-value">${Math.abs(position.positionAmt)}</div>
+                                <div class="position-stat-label">Miktar</div>
+                            </div>
+                            <div class="position-stat">
+                                <div class="position-stat-value">$${parseFloat(position.entryPrice).toFixed(2)}</div>
+                                <div class="position-stat-label">Giriş</div>
+                            </div>
+                            <div class="position-stat">
+                                <div class="position-stat-value">$${parseFloat(position.markPrice).toFixed(2)}</div>
+                                <div class="position-stat-label">Güncel</div>
+                            </div>
+                            <div class="position-stat">
+                                <div class="position-stat-value ${pnlClass}">
+                                    ${formatCurrency(position.unrealizedPnl)}
+                                    <br>
+                                    <span style="font-size: 0.75rem;">(${formatPercentage(pnlPercentage)})</span>
+                                </div>
+                                <div class="position-stat-label">P&L</div>
+                            </div>
+                        </div>
+                        <button class="btn btn-danger btn-full btn-sm" onclick="closePosition('${position.symbol}', '${position.positionSide}')">
+                            <i class="fas fa-times"></i>
+                            Pozisyonu Kapat
+                        </button>
+                    </div>
+                `;
+            }).join('');
+            
+            container.innerHTML = positionsHTML;
+        }
+        
+        // Render recent activity
+        function renderRecentActivity(trades) {
+            const container = document.getElementById('activity-list');
+            
+            if (!trades || trades.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-history"></i>
+                        <h3>Henüz İşlem Yok</h3>
+                        <p>Bot başladığında işlemler burada görünecek</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const tradesHTML = trades.map(trade => {
+                const sideClass = trade.side === 'BUY' ? 'buy' : 'sell';
+                const pnlClass = trade.pnl >= 0 ? 'profit' : 'loss';
+                const date = new Date(trade.time).toLocaleString('tr-TR', {
+                    month: 'short',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                return `
+                    <div class="activity-item">
+                        <div class="activity-icon ${sideClass}">
+                            <i class="fas fa-${trade.side === 'BUY' ? 'arrow-up' : 'arrow-down'}"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">
+                                ${trade.side} ${trade.symbol}
+                            </div>
+                            <div class="activity-subtitle">
+                                ${date} • ${formatCurrency(trade.quoteQty)}
+                            </div>
+                        </div>
+                        <div class="activity-pnl ${pnlClass}">
+                            ${formatCurrency(trade.pnl || 0)}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            container.innerHTML = tradesHTML;
+        }
+        
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const hamburgerMenu = document.getElementById('hamburger-menu');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuClose = document.getElementById('mobile-menu-close');
+            
+            hamburgerMenu?.addEventListener('click', () => {
+                mobileMenu.classList.add('show');
+            });
+            
+            mobileMenuClose?.addEventListener('click', () => {
+                mobileMenu.classList.remove('show');
+            });
+            
+            // Close mobile menu on backdrop click
+            mobileMenu?.addEventListener('click', (e) => {
+                if (e.target === mobileMenu) {
+                    mobileMenu.classList.remove('show');
                 }
-            }, 2000);
+            });
+            
+            // Timeframe change listener
+            document.getElementById('timeframe-select')?.addEventListener('change', updateTPSLRecommendations);
+            
+            // Toast close
+            document.getElementById('toast-close')?.addEventListener('click', () => {
+                document.getElementById('toast').classList.remove('show');
+            });
+            
+            // Modal close events
+            document.querySelectorAll('.modal-close').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const modal = e.target.closest('.modal');
+                    modal.classList.remove('show');
+                });
+            });
+            
+            // Close modals on backdrop click
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        modal.classList.remove('show');
+                    }
+                });
+            });
+            
+            // Initialize TP/SL recommendations
+            updateTPSLRecommendations();
+            
+            // User avatar initialization
+            const userAvatar = document.getElementById('user-avatar');
+            if (userAvatar && currentUser?.email) {
+                userAvatar.textContent = currentUser.email.charAt(0).toUpperCase();
+            }
         });
+        
+        // Global functions for onclick events
+        window.setTPSL = setTPSL;
+        window.showToast = showToast;
+        window.formatCurrency = formatCurrency;
+        window.formatPercentage = formatPercentage;
+        window.renderPositions = renderPositions;
+        window.renderRecentActivity = renderRecentActivity;
+        
+        window.closePosition = async (symbol, positionSide) => {
+            if (!confirm(`${symbol} ${positionSide} pozisyonunu kapatmak istediğinizden emin misiniz?`)) {
+                return;
+            }
+            
+            try {
+                showToast('Pozisyon kapatılıyor...', 'info');
+                
+                const response = await fetch('/api/user/close-position', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+                    },
+                    body: JSON.stringify({ symbol, positionSide })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showToast('Pozisyon başarıyla kapatıldı!', 'success');
+                    // Reload positions and account data
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 1500);
+                } else {
+                    throw new Error(result.message || 'Pozisyon kapatılamadı');
+                }
+            } catch (error) {
+                console.error('Failed to close position:', error);
+                showToast(`Pozisyon kapatma hatası: ${error.message}`, 'error');
+            }
+        };
     </script>
 </body>
 </html>
